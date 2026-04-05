@@ -1,0 +1,48 @@
+<div class="grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-6">
+    <!--ASPI Index--->
+    <div class="rounded-2xl border border-gray-200 bg-white p-5 dark:border-gray-800 dark:bg-white/[0.03] md:p-6">
+        <div class="flex justify-between ">
+            <div class="flex flex-col items-end gap-2">
+                <span class="text-title-md text-black-500 dark:text-white/90">ASPI</span>
+
+                <app-badge color="success">
+                    <span [innerHTML]="icons.arrowUpIcon | safeHtml"></span>
+                    200.25
+                </app-badge>
+            </div>
+            <div class="flex flex-col items-end gap-2">
+                <span class="font-bold text-gray-800 text-title-sm dark:text-white/90">
+                    21,088.56
+                </span>
+
+                <app-badge color="success">
+                    <span [innerHTML]="icons.arrowUpIcon | safeHtml"></span>
+                    11.01%
+                </app-badge>
+            </div>
+        </div>
+    </div>
+<!--S&P20 Index--->
+    <div class="rounded-2xl border border-gray-200 bg-white p-5 dark:border-gray-800 dark:bg-white/[0.03] md:p-6">
+        <div class="flex justify-between ">
+            <div class="flex flex-col items-end gap-2">
+                <span class="text-title-md text-black-500 dark:text-white/90">S&P SL20</span>
+
+                <app-badge color="success">
+                    <span [innerHTML]="icons.arrowUpIcon | safeHtml"></span>
+                    150.25
+                </app-badge>
+            </div>
+            <div class="flex flex-col items-end gap-2">
+                <span class="font-bold text-gray-800 text-title-sm dark:text-white/90">
+                    5,047.10
+                </span>
+
+                <app-badge color="success">
+                    <span [innerHTML]="icons.arrowUpIcon | safeHtml"></span>
+                    5.00%
+                </app-badge>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,37 @@
+<div
+    class="flex items-center justify-between p-5 bg-white border border-gray-200 rounded-2xl dark:bg-white/[0.03] dark:border-gray-800">
+
+    <!-- LEFT SIDE -->
+    <div class="flex flex-col">
+
+        <!-- Company Name -->
+        <span class="text-lg font-semibold text-gray-900 dark:text-white">
+            {{stock.name}}
+        </span>
+
+        <!-- Symbol + ISIN -->
+        <div class="flex items-center gap-3 mt-1 text-sm text-gray-500 dark:text-gray-400">
+            <span>{{stock.symbol}}</span>
+            <span>|</span>
+            <span>{{stock.isin}}</span>
+        </div>
+
+        <!-- Price -->
+        <span class="mt-4 text-xl font-bold text-gray-800 dark:text-white">
+            {{stock.lastTradedPrice}}
+        </span>
+
+        <!-- Percentage Change -->
+        <app-badge color="error">
+            <span [innerHTML]="icons.arrowDownIcon| safeHtml"></span>
+           {{stock.changePercentage}}
+        </app-badge>
+
+    </div>
+
+    <!-- RIGHT SIDE (LOGO) -->
+    <div class="flex items-center justify-center w-16 h-16 bg-gray-100 rounded-xl dark:bg-gray-700">
+        <img src="assets/logos/company-logo.png" alt="Company Logo" class="object-contain w-10 h-10" />
+    </div>
+
+</div>

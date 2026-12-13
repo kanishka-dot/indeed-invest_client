@@ -1,0 +1,156 @@
+<div
+  class="rounded-2xl border border-gray-200 bg-white shadow-sm dark:border-gray-800 dark:bg-gray-900">
+
+  <!-- Header -->
+  <div class="border-b border-gray-200 p-6 dark:border-gray-800">
+
+    <h2 class="text-2xl font-bold text-gray-900 dark:text-white">
+      {{ summary.companyName }}
+    </h2>
+
+    <p class="mt-1 text-sm text-blue-600 font-semibold">
+      {{ summary.symbol }}
+    </p>
+
+  </div>
+
+  <!-- Description -->
+
+  <div class="p-6">
+
+    <h3 class="section-title">
+      Company Profile
+    </h3>
+
+    <p class="description">
+      {{ summary.description }}
+    </p>
+
+  </div>
+
+  <!-- General Information -->
+
+  <div class="px-6 pb-6">
+
+    <h3 class="section-title">
+      General Information
+    </h3>
+
+    <table class="summary-table">
+
+      <tbody>
+
+        <tr>
+          <td>Sector</td>
+          <td>{{ summary.sector }}</td>
+        </tr>
+
+        <tr>
+          <td>Industry</td>
+          <td>{{ summary.industry }}</td>
+        </tr>
+
+        <tr>
+          <td>Listed Since</td>
+          <td>{{ summary.listedSince }}</td>
+        </tr>
+
+        <tr>
+          <td>Headquarters</td>
+          <td>{{ summary.headquarters }}</td>
+        </tr>
+
+        <tr>
+          <td>Website</td>
+          <td>
+            <a
+              href="https://{{ summary.website }}"
+              target="_blank"
+              class="text-blue-600 hover:underline">
+
+              {{ summary.website }}
+
+            </a>
+          </td>
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+  <!-- Performance -->
+
+  <div class="border-t border-gray-200 p-6 dark:border-gray-800">
+
+    <h3 class="section-title">
+      Business Performance
+    </h3>
+
+    <div class="grid grid-cols-2 gap-4 lg:grid-cols-3">
+
+      <div class="stat-card">
+        <span>Market Cap</span>
+        <strong>{{ summary.marketCap }}</strong>
+      </div>
+
+  <div class="stat-card">
+    <span>Revenue Growth</span>
+    <strong [class.text-green-600]="summary.revenueGrowth >= 0" [class.text-red-600]="summary.revenueGrowth < 0">
+      {{ summary.revenueGrowth }}%
+    </strong>
+  </div>
+
+  <div class="stat-card">
+    <span>Profit Growth</span>
+    <strong [class.text-green-600]="summary.profitGrowth >= 0" [class.text-red-600]="summary.profitGrowth < 0">
+      {{ summary.profitGrowth }}%
+    </strong>
+  </div>
+
+      <div class="stat-card">
+        <span>EPS</span>
+        <strong>{{ summary.eps }}</strong>
+      </div>
+
+      <div class="stat-card">
+        <span>P/E Ratio</span>
+        <strong>{{ summary.peRatio }}</strong>
+      </div>
+
+      <div class="stat-card">
+        <span>Dividend Yield</span>
+        <strong>{{ summary.dividendYield }}%</strong>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Business Segments -->
+
+  <div class="border-t border-gray-200 p-6 dark:border-gray-800">
+
+    <h3 class="section-title">
+      Business Segments
+    </h3>
+
+    <ul class="grid gap-2 md:grid-cols-2">
+
+      @for(segment of summary.businessSegments; track segment){
+
+      <li class="list-item">
+
+        ✓ {{ segment }}
+
+      </li>
+
+      }
+
+    </ul>
+
+  </div>
+
+
+</div>

@@ -15,9 +15,10 @@ import { DropdownItemComponent } from '../../ui/dropdown/dropdown-item/dropdown-
   templateUrl: './monthly-sales-chart.component.html'
 })
 export class MonthlySalesChartComponent {
+  title:string = 'Avg USD/LKR Exchange rate'
   public series: ApexAxisChartSeries = [
     {
-      name: 'Sales',
+      name: 'Rate',
       data: [168, 385, 201, 298, 187, 195, 291, 110, 215, 390, 280, 112],
     },
   ];
@@ -29,8 +30,8 @@ export class MonthlySalesChartComponent {
   };
   public xaxis: ApexXAxis = {
     categories: [
-      'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-      'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+      'Aug', 'Oct', 'Sep', 'Nov', 'Dec', 'Jan',
+      'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul'
     ],
     axisBorder: { show: false },
     axisTicks: { show: false },

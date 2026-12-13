@@ -19,6 +19,8 @@ import { SignInComponent } from './pages/auth-pages/sign-in/sign-in.component';
 import { SignUpComponent } from './pages/auth-pages/sign-up/sign-up.component';
 import { CalenderComponent } from './pages/calender/calender.component';
 import { StockComponent } from './pages/stock/stock.component';
+import { RegimePredictionComponent } from './shared/components/regime-predicition/regime-predicition.component';
+
 
 export const routes: Routes = [
   {
@@ -58,9 +60,14 @@ export const routes: Routes = [
         title:'Angular Blank Dashboard | TailAdmin - Angular Admin Dashboard Template'
       },
        {
-        path:'stock',
-        component:StockComponent,
-        title:'Angular Blank Dashboard | TailAdmin - Angular Admin Dashboard Template'
+        path:'stock/:symbol',
+        component: StockComponent,
+        title: 'Angular Blank Dashboard | TailAdmin - Angular Admin Dashboard Template'
+      },
+      {
+        path: 'regime-forecast',
+        component: RegimePredictionComponent,
+        title: 'Angular Blank Dashboard | TailAdmin - Angular Admin Dashboard Template'
       },
       // support tickets
       {

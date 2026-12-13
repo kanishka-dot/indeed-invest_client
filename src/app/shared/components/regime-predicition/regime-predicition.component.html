@@ -1,0 +1,185 @@
+<div class="prediction-card">
+
+    <!-- Header -->
+  <div>
+        <h1>AI Assisted Regime Forecast</h1>
+
+    </div>
+
+
+    <div class="forecast-controls">
+
+        @if (showIndexSelector) {
+
+            <select
+                [(ngModel)]="selectedIndex"
+                (change)="onIndexChange()"
+                class="index-select">
+
+                <option value="ASPI">
+                    ASPI
+                </option>
+
+                <option value="S&P SL20">
+                    S&P SL20
+                </option>
+
+            </select>
+
+        }
+
+        <button
+            class="forecast-button"
+            (click)="forecastRegime()"
+            [disabled]="loading">
+
+            {{ loading ? 'Predicting...' : 'Forecast' }}
+
+        </button>
+
+    </div>
+
+
+
+    @if(prediction){
+
+    <div class="prediction-result">
+
+        <div class="prediction-icon">
+
+            @switch(prediction.predictedRegime){
+
+                @case('Bull'){
+                    🟢
+                }
+
+                @case('Bear'){
+                    🔴
+                }
+
+                @default{
+                    🟡
+                }
+
+            }
+
+        </div>
+
+        <h1
+            [class]="regimeClass">
+
+            {{ prediction.predictedRegime }}
+
+        </h1>
+
+        <p class="confidence">
+
+            Confidence
+
+            <strong>
+
+                {{ prediction.confidence }}%
+
+            </strong>
+
+        </p>
+
+    </div>
+
+    <!-- Probabilities -->
+
+    <div class="probability">
+
+        <div>
+
+            <label>Bullish</label>
+
+            <progress
+                max="100"
+                [value]="prediction.bullProbability">
+
+            </progress>
+
+            <span>
+
+                {{ prediction.bullProbability }}%
+
+            </span>
+
+        </div>
+
+        <div>
+
+            <label>Neutral</label>
+
+            <progress
+                max="100"
+                [value]="prediction.neutralProbability">
+
+            </progress>
+
+            <span>
+
+                {{ prediction.neutralProbability }}%
+
+            </span>
+
+        </div>
+
+        <div>
+
+            <label>Bearish</label>
+
+            <progress
+                max="100"
+                [value]="prediction.bearProbability">
+
+            </progress>
+
+            <span>
+
+                {{ prediction.bearProbability }}%
+
+            </span>
+
+        </div>
+
+    </div>
+
+    <!-- Explanation temporary disable-->
+<!-- 
+    <div class="explanation">
+
+        <h3>
+
+            Why this prediction?
+
+        </h3>
+
+        <ul>
+
+            @for(reason of prediction.explanation; track reason){
+
+            <li>
+
+                ✓ {{ reason }}
+
+            </li>
+
+            }
+
+        </ul>
+
+    </div> -->
+
+    <div class="footer">
+
+        Prediction Date
+
+        {{ prediction.predictionDate }}
+
+    </div>
+
+    }
+
+</div>

@@ -1,3 +1,11 @@
-<p>stock works!</p>
-
+<div class="max-w-7xl mx-auto p-6 flex flex-col gap-6">
 <app-index-overview [stock]=stock></app-index-overview>
+
+<app-company-summary [summary]=StockSummary></app-company-summary>
+
+<app-stock-line-chart [chart]=priceChart></app-stock-line-chart>
+<app-regime-prediction [showIndexSelector]="false" [selectedSymbol]="selectedSymbol" >>
+
+</app-regime-prediction>
+
+</div>

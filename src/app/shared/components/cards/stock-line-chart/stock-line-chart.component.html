@@ -1,0 +1,97 @@
+<div
+  class="rounded-2xl border border-gray-200 bg-white shadow-sm dark:border-gray-800 dark:bg-gray-900">
+
+    <!-- Header -->
+
+    <div class="flex items-center justify-between border-b p-6">
+
+        <div>
+
+            <h2 class="text-xl font-bold">
+
+                {{ chart.title }}
+
+            </h2>
+
+            <p class="text-sm text-gray-500">
+
+                {{ chart.subtitle }}
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- Chart -->
+
+    <div class="p-6">
+
+        <apx-chart
+
+            [series]="series"
+
+            [chart]="chartOptions"
+
+            [xaxis]="xaxis"
+
+            [stroke]="stroke"
+
+            [grid]="grid"
+
+            [tooltip]="tooltip"
+
+            [dataLabels]="dataLabels"
+
+            [yaxis]="yaxis"
+
+            [colors]="colors">
+
+        </apx-chart>
+
+    </div>
+
+    <!-- Statistics -->
+
+    <div
+        class="grid grid-cols-3 border-t">
+
+        <div class="stat-box">
+
+            <span>Latest</span>
+
+            <strong>
+
+                {{ chart.latestValue }}
+
+            </strong>
+
+        </div>
+
+        <div class="stat-box">
+
+            <span>Highest</span>
+
+            <strong class="text-green-600">
+
+                {{ chart.highestValue }}
+
+            </strong>
+
+        </div>
+
+        <div class="stat-box">
+
+            <span>Lowest</span>
+
+            <strong class="text-red-600">
+
+                {{ chart.lowestValue }}
+
+            </strong>
+
+        </div>
+
+    </div>
+
+</div>
